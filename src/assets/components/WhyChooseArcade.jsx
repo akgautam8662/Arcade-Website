@@ -1,105 +1,135 @@
-import {
-  Building2,
-  GraduationCap,
-  HandCoins,
-  Lightbulb,
-  Medal,
-  School,
-  Sparkles,
-  UsersRound,
-} from 'lucide-react'
+import background from "../images/background.png";
 
-const REASONS = [
-  {
-    title: 'Experienced faculty',
-    description: 'Learn from a dedicated team focused on your academic and professional growth.',
-    Icon: UsersRound,
-  },
-  {
-    title: 'Practical teaching',
-    description: 'Build useful skills through an engaging, career-focused learning experience.',
-    Icon: Medal,
-  },
-  {
-    title: 'Campus facilities',
-    description: 'Learn in a campus environment equipped to support focused study and collaboration.',
-    Icon: Building2,
-  },
-  {
-    title: 'A focused environment',
-    description: 'Find the structure, guidance, and encouragement to do your best work.',
-    Icon: Lightbulb,
-  },
-  {
-    title: 'Merit scholarships',
-    description: 'Merit scholarship support, with scholarships worth Rs 6.5 crore as highlighted by the college.',
-    Icon: GraduationCap,
-  },
-  {
-    title: 'Education loan guidance',
-    description: 'Explore education loan options and available support for financing your studies.',
-    Icon: HandCoins,
-  },
-  {
-    title: 'Placement assistance',
-    description: 'Get career guidance and support as you prepare to connect with employers.',
-    Icon: Sparkles,
-  },
-  {
-    title: 'A trusted choice in Bihar',
-    description: 'Join a Patna college committed to helping students build their next chapter.',
-    Icon: School,
-  },
-]
+// Next.js returns an object for image imports, Vite/CRA return a string.
+const url = (img) => img.src ?? img;
 
-function ReasonCard({ title, description, Icon, index }) {
+const FEATURES = [
+  {
+    title: ["Quality Education", "at Arcade"],
+    text: "Get quality education with experienced faculty, student-focused teaching, and a supportive learning environment.",
+  },
+  {
+    title: ["Industry-Relevant", "Curriculum"],
+    text: "Learn through an updated, career-oriented curriculum designed to develop the skills required in today's industry.",
+  },
+  {
+    title: ["Practical Exposure", "in Course"],
+    text: "Gain hands-on experience through practical sessions, projects, and real-world learning activities.",
+  },
+  {
+    title: ["Placement Support", "by Alumni"],
+    text: "Get career guidance, placement assistance, and valuable industry insights to prepare for employment opportunities.",
+  },
+  {
+    title: ["Student Credit", "Card Facility"],
+    text: "Get guidance and support in accessing the Bihar Student Credit Card Scheme to help finance your higher education.",
+  },
+  {
+    title: ["Kanya Utthan", "Yojana Facility"],
+    text: "Eligible girl students can get guidance regarding the Mukhyamantri Kanya Utthan Yojana and its benefits.",
+  },
+  {
+    title: ["Affiliated to", "Patliputra University"],
+    text: "Proudly affiliated with Patliputra University, offering recognized undergraduate programmes.",
+  },
+  {
+    title: ["Recognized by", "AICTE"],
+    text: "Arcade Business College is recognized by AICTE, reflecting our commitment to quality education.",
+  },
+];
+
+function FeatureCard({ number, title, text }) {
   return (
-    <article className="group relative flex min-h-56 flex-col overflow-hidden rounded-2xl border border-slate-200/80 bg-gradient-to-br from-white via-white to-blue-50/70 p-6 shadow-[0_8px_30px_rgba(15,35,75,0.05)] transition duration-200 hover:-translate-y-1 hover:border-[#fca311]/70 hover:shadow-[0_18px_42px_rgba(15,35,75,0.12)] sm:p-7">
-      <div className="mb-6 flex items-center justify-between">
-        <span className="grid size-12 place-items-center rounded-xl bg-[#0d47a1]/[0.08] text-[#0d47a1] transition-colors group-hover:bg-[#fca311]/20">
-          <Icon size={24} strokeWidth={1.8} aria-hidden="true" />
-        </span>
-        <span className="text-3xl font-black leading-none tracking-[-0.06em] text-[#0d47a1]/25 transition-colors group-hover:text-[#0d47a1] sm:text-6xl">
-          {String(index + 1).padStart(2, '0')}
+    <li className="group relative flex flex-col overflow-hidden rounded-3xl border border-white bg-gradient-to-br from-white via-[#f3f8ff] to-[#dceaff] p-6 text-left shadow-[0_10px_30px_rgba(11,58,158,0.10)] ring-1 ring-[#1668e3]/10 transition duration-300 hover:-translate-y-1.5 hover:shadow-[0_24px_48px_rgba(11,58,158,0.28)] motion-reduce:transform-none motion-reduce:transition-none sm:p-7">
+      {/* Deep blue gradient that fades in on hover */}
+      <span aria-hidden="true" className="absolute inset-0 bg-gradient-to-br from-[#1668e3] via-[#0b3a9e] to-[#07123f] opacity-0 transition-opacity duration-500 group-hover:opacity-100" />
+
+      {/* Title on the left, number on the right */}
+      <div className="relative flex items-start justify-between gap-3">
+        <h3 className="min-w-0 text-lg font-extrabold leading-snug tracking-tight text-[#07123f] transition-colors duration-500 group-hover:text-white sm:text-[19px]">
+          {title[0]} <br />
+          {title[1]}
+        </h3>
+        <span aria-hidden="true" className="flex h-12 w-12 shrink-0 items-center justify-center rounded-xl bg-gradient-to-br from-[#2f80f5] to-[#0b3a9e] text-lg font-extrabold text-white shadow-[0_8px_18px_rgba(22,104,227,0.35)] transition-colors duration-500 group-hover:from-white group-hover:to-[#d6e6fd] group-hover:text-[#0b3a9e]">
+          {String(number).padStart(2, "0")}
         </span>
       </div>
-      <h3 className="text-lg font-extrabold tracking-tight text-slate-900">{title}</h3>
-      <p className="mt-2 text-sm leading-6 text-slate-600">{description}</p>
-      <span className="mt-auto block w-10 pt-5 transition-all duration-200 group-hover:w-16" aria-hidden="true">
-        <span className="block h-1 rounded-full bg-[#fca311]" />
-      </span>
-    </article>
-  )
+
+      <span aria-hidden="true" className="relative mt-5 h-1 w-12 rounded-full bg-gradient-to-r from-[#1668e3] to-[#8fbcff] transition-all duration-500 group-hover:w-24" />
+
+      <p className="relative mt-4 text-[15px] leading-relaxed text-slate-600 transition-colors duration-500 group-hover:text-blue-50">
+        {text}
+      </p>
+    </li>
+  );
 }
 
 export default function WhyChooseArcade() {
   return (
     <section
-      aria-labelledby="why-choose-arcade-title"
-      className="relative overflow-hidden bg-slate-50 px-5 py-16 sm:px-8 sm:py-20 lg:px-10 lg:py-24"
+      aria-labelledby="why-arcade-heading"
+      className="relative isolate w-full overflow-hidden bg-gradient-to-b from-[#e4f0ff] via-[#f5f9ff] to-[#e8f1ff] font-['Plus_Jakarta_Sans',ui-sans-serif,system-ui,sans-serif]"
     >
-      <div className="pointer-events-none absolute -right-24 -top-32 size-80 rounded-full bg-[#fca311]/[0.08] blur-3xl" aria-hidden="true" />
-      <div className="relative mx-auto max-w-7xl">
-        <header className="mx-auto mb-10 max-w-2xl text-center sm:mb-14">
-          <p className="mb-3 text-xs font-extrabold uppercase tracking-[0.2em] text-[#0d47a1]">
-            Your next step starts here
-          </p>
+      {/* Background image */}
+      <img
+        src={url(background)}
+        alt=""
+        aria-hidden="true"
+        className="pointer-events-none absolute left-0 top-0 -z-10 h-80 w-full object-cover object-right opacity-35 [mask-image:linear-gradient(to_bottom,black_85%,transparent)] xl:h-auto xl:opacity-100"
+      />
+
+      <div className="mx-auto max-w-[1672px] px-4 pb-20 pt-8 sm:px-6 sm:pb-24 lg:px-9">
+        <header className="mx-auto max-w-3xl text-center">
+          <div className="flex items-center justify-center gap-4">
+            <span className="hidden h-0.5 w-32 bg-gradient-to-r from-transparent to-blue-300 sm:block" />
+            <p className="rounded-full border-2 border-blue-200 bg-white/80 px-6 py-2 text-sm font-bold text-[#0b3a9e] sm:text-xl">
+              Your Future Starts Here
+            </p>
+            <span className="hidden h-0.5 w-32 bg-gradient-to-l from-transparent to-blue-300 sm:block" />
+          </div>
+
           <h2
-            id="why-choose-arcade-title"
-            className="text-3xl font-extrabold tracking-tight text-slate-950 sm:text-4xl lg:text-5xl"
+            id="why-arcade-heading"
+            className="mt-4 text-4xl font-extrabold tracking-tight text-[#07123f] sm:text-6xl 2xl:text-7xl"
           >
-            Why choose <span className="text-[#0d47a1]">Arcade?</span>
+            Why Choose{" "}
+            <span className="relative inline-block text-[#0b3a9e]">
+              Arcade?
+              <svg aria-hidden="true" viewBox="0 0 200 16" preserveAspectRatio="none" className="absolute -bottom-2 left-[8%] h-2 w-[90%] text-[#1668e3] sm:h-3">
+                <path d="M2 13C60 3 130 1 198 5C130 6 65 9 2 13Z" fill="currentColor" stroke="currentColor" strokeWidth="2" strokeLinejoin="round" />
+              </svg>
+            </span>
           </h2>
-          <p className="mt-4 text-base leading-7 text-slate-600 sm:text-lg">
-            More than a degree: a supportive place to learn, grow, and prepare for what comes next.
+
+          <p className="mx-auto mt-5 max-w-3xl text-base text-slate-600 sm:text-xl 2xl:text-2xl">
+            Building brighter futures through quality education, practical
+            learning, career opportunities, and student support.
           </p>
+
+          <div aria-hidden="true" className="mt-4 flex items-center justify-center gap-3">
+            <span className="h-0.5 w-20 bg-gradient-to-r from-transparent to-[#1668e3] sm:w-36" />
+            <svg viewBox="0 0 64 44" className="h-10 w-14">
+              <path d="M32 2 62 15 32 28 2 15Z" fill="#0b3a9e" />
+              <path d="M16 23v11c8 9 24 9 32 0V23l-16 7Z" fill="#072b78" />
+              <path d="M32 15 52 20v17" fill="none" stroke="#4d94f5" strokeWidth="2.5" />
+              <path d="m49 36h6l1 7h-8Z" fill="#4d94f5" />
+            </svg>
+            <span className="h-0.5 w-20 bg-gradient-to-l from-transparent to-[#1668e3] sm:w-36" />
+          </div>
         </header>
-        <div className="grid gap-4 sm:grid-cols-2 sm:gap-5 lg:grid-cols-4">
-          {REASONS.map((reason, index) => (
-            <ReasonCard key={reason.title} {...reason} index={index} />
+
+        <ul className="mt-8 grid grid-cols-1 gap-5 md:grid-cols-2 xl:grid-cols-4">
+          {FEATURES.map((feature, index) => (
+            <FeatureCard key={feature.title.join(" ")} number={index + 1} {...feature} />
           ))}
-        </div>
+        </ul>
       </div>
+
+      {/* Bottom wave */}
+      <svg aria-hidden="true" viewBox="0 0 1440 90" preserveAspectRatio="none" className="absolute bottom-0 left-0 -z-10 h-16 w-full sm:h-24">
+        <path d="M0 18C200 75 420 90 720 90H0Z M1440 8C1260 70 1000 90 720 90H1440Z" fill="#4d94f5" />
+        <path d="M0 32C220 82 450 82 720 80C1000 78 1240 75 1440 24V90H0Z" fill="#0b3a9e" />
+      </svg>
     </section>
-  )
+  );
 }

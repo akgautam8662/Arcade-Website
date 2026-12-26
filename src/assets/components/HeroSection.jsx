@@ -64,7 +64,7 @@ export default function HeroSection() {
         <p className="mt-5 max-w-[610px] text-base font-medium leading-[1.65] text-white/90 sm:text-lg">Arcade Business College stands at the forefront of academic excellence, combining quality education with practical learning and professional development to nurture future leaders who contribute to a progressive, innovative, and responsible society.</p>
         <a href="#apply" className="mt-6 inline-flex items-center gap-2 rounded-md bg-red-600 px-6 py-3 text-base font-extrabold text-white shadow-lg transition hover:-translate-y-0.5 hover:bg-[#fca311] hover:text-[#0d47a1] sm:text-lg">APPLY TODAY <ArrowRight size={20}/></a>
       </section>
-      <div className="flex justify-center lg:justify-end"><AdmissionForm/></div>
+      {/* <div className="flex justify-center lg:justify-end"><AdmissionForm/></div> */}
     </div>
   </main>
 }

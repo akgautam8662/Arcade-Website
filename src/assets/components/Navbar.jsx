@@ -1,4 +1,5 @@
 import { useState } from 'react'
+import { Link } from 'react-router-dom'
 import { ChevronDown, ChevronRight, Menu, X, Phone } from 'lucide-react'
 import { navigation } from '../data/navigation'
 import abclogo from '../images/ARCADE-BUSINESS-COLLEGE-logowhite.png'
@@ -9,9 +10,9 @@ function getHref(label) {
 }
 
 function Brand() {
-  return <a href="#home" className="flex shrink-0 items-center gap-2.5" aria-label="Arcade Business College home">
+  return <Link to="/" className="flex shrink-0 items-center gap-2.5" aria-label="Arcade Business College home">
     <img src={abclogo} alt="Arcade Business College logo" className="h-auto w-[clamp(9rem,24vw,15rem)] max-w-[68vw] object-contain 2xl:w-[18rem]" />
-  </a>
+  </Link>
 }
 
 function DesktopMenuItem({ item, path, depth = 0, openMenus, openMenu, closeDesktopMenu }) {
