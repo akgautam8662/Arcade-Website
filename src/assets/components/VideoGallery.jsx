@@ -1,4 +1,6 @@
 
+import { useEffect, useRef, useState } from "react";
+
 const videos = [
   {
     id: 1,
@@ -42,13 +44,68 @@ const videos = [
     image: "/images/fest.jpg",
     videoUrl: "https://www.youtube.com/watch?v=VIDEO_ID_6",
   },
+    {
+    id: 6,
+    title: "Cultural Fest",
+    description: "A glimpse of cultural celebrations",
+    image: "/images/fest.jpg",
+    videoUrl: "https://www.youtube.com/watch?v=VIDEO_ID_6",
+  },  {
+    id: 6,
+    title: "Cultural Fest",
+    description: "A glimpse of cultural celebrations",
+    image: "/images/fest.jpg",
+    videoUrl: "https://www.youtube.com/watch?v=VIDEO_ID_6",
+  },  {
+    id: 6,
+    title: "Cultural Fest",
+    description: "A glimpse of cultural celebrations",
+    image: "/images/fest.jpg",
+    videoUrl: "https://www.youtube.com/watch?v=VIDEO_ID_6",
+  },  {
+    id: 6,
+    title: "Cultural Fest",
+    description: "A glimpse of cultural celebrations",
+    image: "/images/fest.jpg",
+    videoUrl: "https://www.youtube.com/watch?v=VIDEO_ID_6",
+  },
 ];
 
 export default function VideoGallery() {
-  const marqueeVideos = [...videos, ...videos];
+  const galleryRef = useRef(null);
+  const [isHovered, setIsHovered] = useState(false);
+
+  useEffect(() => {
+    if (isHovered) return undefined;
+
+    const intervalId = window.setInterval(() => {
+      const gallery = galleryRef.current;
+      if (!gallery) return;
+
+      if (gallery.scrollLeft + gallery.clientWidth >= gallery.scrollWidth - 1) {
+        gallery.scrollLeft = 0;
+      } else {
+        gallery.scrollLeft += 1;
+      }
+    }, 25);
+
+    return () => window.clearInterval(intervalId);
+  }, [isHovered]);
+
+  const scrollGallery = (direction) => {
+    const gallery = galleryRef.current;
+    const firstCard = gallery?.firstElementChild;
+    if (!gallery || !firstCard) return;
+
+    const gap = Number.parseFloat(window.getComputedStyle(gallery).columnGap) || 0;
+    gallery.scrollBy({
+      left: direction * (firstCard.getBoundingClientRect().width + gap),
+      behavior: "smooth",
+    });
+  };
 
   return (
-    <section className="w-full overflow-hidden bg-white py-14 md:py-16">
+    <section className="w-full overflow-hidden bg-white py-14 px-5 pt-14 pb-0 sm:px-8 sm:pt-16 lg:px-10">
 
       {/* Heading */}
       <div className="mb-10 px-4 text-center">
@@ -61,22 +118,55 @@ export default function VideoGallery() {
         </p>
       </div>
 
-      {/* Marquee */}
-      <div className="group w-full overflow-hidden">
-
-        <div
-          className="flex w-max gap-5 px-3 md:gap-6
-          animate-[videoMarquee_55s_linear_infinite]
-          group-hover:[animation-play-state:paused]"
+      <div
+        className="relative w-full"
+        onMouseEnter={() => setIsHovered(true)}
+        onMouseLeave={() => setIsHovered(false)}
+      >
+        <button
+          type="button"
+          onClick={() => scrollGallery(-1)}
+          aria-label="Scroll videos left"
+          className="absolute left-3 top-1/2 z-10 flex h-10 w-10
+            -translate-y-1/2 items-center justify-center rounded-full
+            border border-slate-200 bg-white/95 text-slate-700 shadow-md
+            transition hover:bg-white focus-visible:outline
+            focus-visible:outline-2 focus-visible:outline-offset-2
+            focus-visible:outline-blue-600"
         >
-          {marqueeVideos.map((video, index) => (
+          <svg viewBox="0 0 24 24" className="h-5 w-5" fill="none" aria-hidden="true">
+            <path d="m15 18-6-6 6-6" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" />
+          </svg>
+        </button>
+        <button
+          type="button"
+          onClick={() => scrollGallery(1)}
+          aria-label="Scroll videos right"
+          className="absolute right-3 top-1/2 z-10 flex h-10 w-10
+            -translate-y-1/2 items-center justify-center rounded-full
+            border border-slate-200 bg-white/95 text-slate-700 shadow-md
+            transition hover:bg-white focus-visible:outline
+            focus-visible:outline-2 focus-visible:outline-offset-2
+            focus-visible:outline-blue-600"
+        >
+          <svg viewBox="0 0 24 24" className="h-5 w-5" fill="none" aria-hidden="true">
+            <path d="m9 18 6-6-6-6" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" />
+          </svg>
+        </button>
+        <div
+          ref={galleryRef}
+          className="flex w-full gap-5 overflow-x-auto
+            px-14 pb-2 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden
+            md:gap-6"
+        >
+          {videos.map((video) => (
             <a
-              key={`${video.id}-${index}`}
+              key={video.id}
               href={video.videoUrl}
               target="_blank"
               rel="noopener noreferrer"
               className="group/card relative block h-[300px]
-              w-[190px] shrink-0 overflow-hidden rounded-[24px]
+              w-[190px] shrink-0 overflow-hidden rounded-card
               bg-slate-900 shadow-sm sm:h-[350px] sm:w-[220px]
               md:h-[390px] md:w-[240px]"
             >
@@ -129,24 +219,6 @@ export default function VideoGallery() {
           ))}
         </div>
       </div>
-
-      {/* Animation */}
-      <style>{`
-        @keyframes videoMarquee {
-          from {
-            transform: translateX(0);
-          }
-          to {
-            transform: translateX(-50%);
-          }
-        }
-
-        @media (prefers-reduced-motion: reduce) {
-          .animate-\\[videoMarquee_55s_linear_infinite\\] {
-            animation: none !important;
-          }
-        }
-      `}</style>
 
     </section>
   );

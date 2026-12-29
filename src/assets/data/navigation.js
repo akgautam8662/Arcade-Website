@@ -2,27 +2,29 @@ export const navigation = [
   {
     label: 'ABOUT US',
     items: [
-      { label: 'About Us' },
-      {
-        label: 'Affiliation Disclosure',
-        items: [
-          { label: 'PPU Affiliation Letter' },
-          {
-            label: 'AICTE Approval',
-            items: [
-              { label: 'LoA 2024-25' },
-              { label: 'EoA 2025-26' },
-              { label: 'EoA 2026-27' },
-            ],
-          },
-        ],
-      },
+      { label: 'About the College' },
+      { label: 'Directors Message' },
+      // {
+      //   label: 'Affiliation Disclosure',
+      //   items: [
+      //     { label: 'PPU Affiliation Letter' },
+      //     {
+      //       label: 'AICTE Approval',
+      //       items: [
+      //         { label: 'LoA 2024-25' },
+      //         { label: 'EoA 2025-26' },
+      //         { label: 'EoA 2026-27' },
+      //       ],
+      //     },
+      //   ],
+      // },
     ],
   },
   {
     label: 'ACADEMIC & ADMISSION',
     items: [
-      { label: 'Admission 2025' },
+      { label: 'Syllabus' },
+      { label: 'Previous Year Question Papers' },
       {
         label: 'Course Fee',
         items: [
@@ -30,6 +32,10 @@ export const navigation = [
           { label: 'BBA Fee Structure' },
         ],
       },
+      { label: 'Admission Process' },
+      { label: 'Fee Structure' },
+      { label: 'Documents Required' },
+      
     ],
   },
   {
@@ -44,16 +50,33 @@ export const navigation = [
           { label: 'Add-on Courses-BBA' },
         ],
       },
-      { label: 'Courses Intake' },
-      { label: 'Syllabus' },
     ],
   },
-  { label: 'STUDENT ZONE', items: [{ label: 'Admission Process' }, { label: 'Eligibility' }, { label: 'Fee Structure' }] },
-  { label: 'SPMU DOCS', items: [{ label: 'Placement Overview' }, { label: 'Recruiters' }, { label: 'Career Support' }] },
-  { label: 'FACILITIES', items: [{ label: 'Campus Life' }, { label: 'Hostels' }, { label: 'Student Activities' }] },
+  { label: 'LIFE AT ARCADE', items: [] },
+
+  { label: 'SPMU DOCS', 
+    items: [
+      {
+        label: 'Affiliation Disclosure',
+        items: [
+          { label: 'PPU Affiliation Letter' },
+          {
+            label: 'AICTE Approval',
+            items: [
+              { label: 'LoA 2024-25' },
+              { label: 'EoA 2025-26' },
+              { label: 'EoA 2026-27' },
+            ],
+          },
+        ],
+      },
+    ] },
+  { label: 'IQAC', items: [] },
+  { label: 'PLACEMENT', items: [] },
+  { label: 'MEDIA', items: [] },
   { label: 'NIRF', items: [] },
-  { label: 'EVENT & ACTIVITY', items: [{ label: 'News' }, { label: 'Events' }, { label: 'Gallery' }] },
-  { label: 'CONTACT', items: [{ label: 'Examination Notices' }, { label: 'Results' }] },
+  { label: 'NOTICE', items: [] },
+  { label: 'CONTACT', items: [] },
 ]
 
 export const disciplines = ['Bachelor of Computer Applications (B.C.A)', 'Bachelor of Business Administration (B.B.A)']

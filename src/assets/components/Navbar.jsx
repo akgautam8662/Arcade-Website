@@ -1,17 +1,18 @@
-import { useState } from 'react'
+import { useEffect, useState } from 'react'
 import { Link } from 'react-router-dom'
 import { ChevronDown, ChevronRight, Menu, X, Phone } from 'lucide-react'
 import { navigation } from '../data/navigation'
-import abclogo from '../images/ARCADE-BUSINESS-COLLEGE-logowhite.png'
+import whiteLogo from '../images/ARCADE-BUSINESS-COLLEGE-logowhite.png'
+import darkLogo from '../images/ARCADE-BUSINESS-COLLEGE-logo.png'
 
 function getHref(label) {
   const slug = label.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '')
   return `#${slug}`
 }
 
-function Brand() {
+function Brand({ scrolled }) {
   return <Link to="/" className="flex shrink-0 items-center gap-2.5" aria-label="Arcade Business College home">
-    <img src={abclogo} alt="Arcade Business College logo" className="h-auto w-[clamp(9rem,24vw,15rem)] max-w-[68vw] object-contain 2xl:w-[18rem]" />
+    <img src={scrolled ? darkLogo : whiteLogo} alt="Arcade Business College logo" className="h-auto w-[clamp(9rem,24vw,15rem)] max-w-[68vw] object-contain 2xl:w-[18rem]" />
   </Link>
 }
 
@@ -43,7 +44,7 @@ function DesktopMenuItem({ item, path, depth = 0, openMenus, openMenu, closeDesk
           onClick={() => openMenu(path)}
           aria-expanded={isExpanded}
           aria-haspopup="true"
-          className="flex w-full items-center justify-between gap-3 rounded-md px-3 py-2.5 text-left text-xs font-medium text-slate-700 hover:bg-[#fca311]/15 hover:text-[#0d47a1]"
+          className="flex w-full items-center justify-between gap-3 rounded-md px-3 py-2.5 text-left text-xs font-medium text-slate-700 hover:bg-brand-accent/15 hover:text-brand-primary"
         >
           {item.label}
           {depth === 0 ? <ChevronDown size={13} /> : <ChevronRight size={13} />}
@@ -51,7 +52,7 @@ function DesktopMenuItem({ item, path, depth = 0, openMenus, openMenu, closeDesk
       ) : (
         <a
           href={getHref(item.label)}
-          className="flex items-center justify-between gap-3 rounded-md px-3 py-2.5 text-xs font-medium text-slate-700 hover:bg-[#fca311]/15 hover:text-[#0d47a1]"
+          className="flex items-center justify-between gap-3 rounded-md px-3 py-2.5 text-xs font-medium text-slate-700 hover:bg-brand-accent/15 hover:text-brand-primary"
         >
           {item.label}
         </a>
@@ -122,6 +123,14 @@ function MobileMenuItem({ item, path, depth, openMenus, toggleMenu, closeMenu })
 export default function Navbar() {
   const [open, setOpen] = useState(false)
   const [openMenus, setOpenMenus] = useState(new Set())
+  const [scrolled, setScrolled] = useState(false)
+
+  useEffect(() => {
+    const updateScrolled = () => setScrolled(window.scrollY > 20)
+    updateScrolled()
+    window.addEventListener('scroll', updateScrolled, { passive: true })
+    return () => window.removeEventListener('scroll', updateScrolled)
+  }, [])
 
   function toggleMenu(path) {
     setOpenMenus((current) => {
@@ -148,9 +157,9 @@ export default function Navbar() {
   }
 
   return <header className="relative z-30">
-    <div className="flex min-h-[68px] items-center justify-between gap-3 bg-slate-950/15 px-3 backdrop-blur-sm sm:px-5 lg:px-7">
-      <Brand />
-      <nav className="hidden h-full min-w-0 flex-1 items-center justify-center xl:flex" aria-label="Main navigation">
+    <div className={`flex min-h-[68px] items-center justify-between gap-3 px-3 backdrop-blur-sm transition-colors duration-200 sm:px-5 lg:px-7 ${scrolled ? 'bg-white/95 shadow-md' : 'bg-slate-950/15'}`}>
+      <Brand scrolled={scrolled} />
+      <nav className="hidden h-full min-w-0 flex-1 items-center justify-center gap-x-2 xl:flex 2xl:gap-x-3" aria-label="Main navigation">
         {navigation.map((item, index) => item.items.length > 0
           ? (
             <div
@@ -170,11 +179,11 @@ export default function Navbar() {
                 onClick={() => openMenu(item.label)}
                 aria-expanded={openMenus.has(item.label)}
                 aria-haspopup="true"
-                className="flex items-center gap-1 whitespace-nowrap py-5 text-[11px] font-bold text-white hover:text-[#fca311] 2xl:text-xs"
+                className={`flex items-center gap-1 whitespace-nowrap py-5 text-nav font-bold hover:text-brand-accent 2xl:text-xs ${scrolled ? 'text-slate-900' : 'text-white'}`}
               >
                 {item.label}<ChevronDown size={13} />
               </button>
-              {index < navigation.length - 1 && <span className="absolute right-0 top-1/2 h-5 w-px -translate-y-1/2 bg-white/35" aria-hidden="true" />}
+              {index < navigation.length - 1 && <span className={`absolute right-0 top-1/2 h-5 w-px -translate-y-1/2 ${scrolled ? 'bg-slate-300' : 'bg-white/35'}`} aria-hidden="true" />}
               <div className={`absolute left-0 top-full z-40 min-w-56 rounded-lg bg-white p-2 shadow-xl transition-all ${openMenus.has(item.label) ? 'visible translate-y-0 opacity-100' : 'invisible translate-y-2 opacity-0'}`}>
                 {item.items.map((child) => (
                   <DesktopMenuItem
@@ -192,13 +201,13 @@ export default function Navbar() {
           )
           : (
             <div key={item.label} className="relative flex h-full shrink-0 items-center px-1.5">
-              <a href={getHref(item.label)} className="whitespace-nowrap py-5 text-[11px] font-bold text-white hover:text-[#fca311] 2xl:text-xs">{item.label}</a>
-              {index < navigation.length - 1 && <span className="absolute right-0 top-1/2 h-5 w-px -translate-y-1/2 bg-white/35" aria-hidden="true" />}
+              <a href={getHref(item.label)} className={`whitespace-nowrap py-5 text-nav font-bold hover:text-brand-accent 2xl:text-xs ${scrolled ? 'text-slate-900' : 'text-white'}`}>{item.label}</a>
+              {index < navigation.length - 1 && <span className={`absolute right-0 top-1/2 h-5 w-px -translate-y-1/2 ${scrolled ? 'bg-slate-300' : 'bg-white/35'}`} aria-hidden="true" />}
             </div>
           ))}
       </nav>
-      <a href="tel:9431629500" className="hidden shrink-0 items-center gap-2 rounded-md bg-red-600 px-3 py-2 text-left text-xs font-bold leading-tight text-white shadow-lg transition hover:bg-[#fca311] hover:text-[#0d47a1] 2xl:flex"><Phone size={14}/> <span>Admission Helpline<br/>9431629500</span></a>
-      <button type="button" onClick={() => setOpen(!open)} className="grid size-10 shrink-0 place-items-center rounded-md border border-white/30 text-white transition hover:bg-white/10 xl:hidden" aria-label={open ? 'Close navigation menu' : 'Open navigation menu'} aria-controls="mobile-navigation" aria-expanded={open}>{open ? <X/> : <Menu/>}</button>
+      {/* <a href="tel:9431629500" className="hidden shrink-0 items-center gap-2 rounded-md bg-red-600 px-3 py-2 text-left text-xs font-bold leading-tight text-white shadow-lg transition hover:bg-[#fca311] hover:text-[#0d47a1] 2xl:flex"><Phone size={14}/> <span>Admission Helpline<br/>9431629500</span></a> */}
+      <button type="button" onClick={() => setOpen(!open)} className={`grid size-10 shrink-0 place-items-center rounded-md border transition xl:hidden ${scrolled ? 'border-slate-300 text-slate-900 hover:bg-slate-100' : 'border-white/30 text-white hover:bg-white/10'}`} aria-label={open ? 'Close navigation menu' : 'Open navigation menu'} aria-controls="mobile-navigation" aria-expanded={open}>{open ? <X/> : <Menu/>}</button>
     </div>
     {open && <nav id="mobile-navigation" aria-label="Mobile navigation" className="max-h-[calc(100dvh-7.5rem)] overflow-y-auto overscroll-contain bg-slate-950/95 px-5 py-3 shadow-xl backdrop-blur-md xl:hidden">
       {navigation.map((item) => {
@@ -238,7 +247,7 @@ export default function Navbar() {
           </div>
         )
       })}
-      <a href="tel:9431629500" className="mt-4 flex items-center gap-2 rounded-md bg-red-600 px-4 py-3 text-sm font-bold text-white"><Phone size={16}/> Admission Helpline: 9431629500</a>
+      {/* <a href="tel:9431629500" className="mt-4 flex items-center gap-2 rounded-md bg-red-600 px-4 py-3 text-sm font-bold text-white"><Phone size={16}/> Admission Helpline: 9431629500</a> */}
     </nav>}
   </header>
 }

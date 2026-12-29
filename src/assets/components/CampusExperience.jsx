@@ -92,17 +92,17 @@ export default function CampusExperience() {
   ) ?? categories[0];
 
   return (
-    <section className="w-full overflow-hidden bg-white py-16 sm:py-20 lg:py-24">
+    <section id="campus-life" className="w-full overflow-hidden bg-white py-16 sm:py-20 lg:py-24">
 
       <div className="mx-auto max-w-[1450px] px-4 sm:px-6 lg:px-8">
 
         {/* Heading */}
         <div className="mb-10 text-center lg:mb-14">
 
-          <h2 className="text-3xl font-extrabold tracking-tight text-slate-950 sm:text-4xl md:text-5xl lg:text-[54px]">
-            Students <span className="font-light italic">experience</span>
-            {/* <br className="hidden sm:block" />
-            like no other */}
+          <h2 className="text-3xl font-extrabold tracking-tight text-slate-950 sm:text-4xl md:text-5xl lg:text-section-title">
+            Campus <span className="font-light italic">Life</span>
+            <br className="hidden sm:block" />
+            <span className="text-brand-accent">Beyond the Classroom, A Life Well Lived</span>
           </h2>
 
         </div>

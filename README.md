@@ -2,6 +2,10 @@
 
 This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
 
+## Theme customization
+
+Edit [`src/theme.css`](./src/theme.css) to update the shared color palette, font families and sizes, spacing scale, border radii, and shadows. Tailwind utilities used across the site are connected to these tokens, so component styles update with the theme.
+
 Currently, two official plugins are available:
 
 - [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)

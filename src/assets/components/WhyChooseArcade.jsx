@@ -40,24 +40,24 @@ const FEATURES = [
 
 function FeatureCard({ number, title, text }) {
   return (
-    <li className="group relative flex flex-col overflow-hidden rounded-3xl border border-white bg-gradient-to-br from-white via-[#f3f8ff] to-[#dceaff] p-6 text-left shadow-[0_10px_30px_rgba(11,58,158,0.10)] ring-1 ring-[#1668e3]/10 transition duration-300 hover:-translate-y-1.5 hover:shadow-[0_24px_48px_rgba(11,58,158,0.28)] motion-reduce:transform-none motion-reduce:transition-none sm:p-7">
+    <li className="group relative flex flex-col overflow-hidden rounded-3xl border border-white bg-gradient-to-br from-white via-brand-primary-surface to-brand-primary-surface-strong p-6 text-left shadow-card ring-1 ring-brand-primary-bright/10 transition duration-300 hover:-translate-y-1.5 hover:shadow-card-hover motion-reduce:transform-none motion-reduce:transition-none sm:p-7">
       {/* Deep blue gradient that fades in on hover */}
-      <span aria-hidden="true" className="absolute inset-0 bg-gradient-to-br from-[#1668e3] via-[#0b3a9e] to-[#07123f] opacity-0 transition-opacity duration-500 group-hover:opacity-100" />
+      <span aria-hidden="true" className="absolute inset-0 bg-gradient-to-br from-brand-primary-bright via-brand-primary-dark to-brand-primary-deep opacity-0 transition-opacity duration-500 group-hover:opacity-100" />
 
       {/* Title on the left, number on the right */}
       <div className="relative flex items-start justify-between gap-3">
-        <h3 className="min-w-0 text-lg font-extrabold leading-snug tracking-tight text-[#07123f] transition-colors duration-500 group-hover:text-white sm:text-[19px]">
+        <h3 className="min-w-0 text-lg font-extrabold leading-snug tracking-tight text-brand-primary-deep transition-colors duration-500 group-hover:text-white sm:text-heading-sm">
           {title[0]} <br />
           {title[1]}
         </h3>
-        <span aria-hidden="true" className="flex h-12 w-12 shrink-0 items-center justify-center rounded-xl bg-gradient-to-br from-[#2f80f5] to-[#0b3a9e] text-lg font-extrabold text-white shadow-[0_8px_18px_rgba(22,104,227,0.35)] transition-colors duration-500 group-hover:from-white group-hover:to-[#d6e6fd] group-hover:text-[#0b3a9e]">
+        <span aria-hidden="true" className="flex h-12 w-12 shrink-0 items-center justify-center rounded-xl bg-gradient-to-br from-brand-primary-vivid to-brand-primary-dark text-lg font-extrabold text-white shadow-icon transition-colors duration-500 group-hover:from-white group-hover:to-brand-primary-pale group-hover:text-brand-primary-dark">
           {String(number).padStart(2, "0")}
         </span>
       </div>
 
-      <span aria-hidden="true" className="relative mt-5 h-1 w-12 rounded-full bg-gradient-to-r from-[#1668e3] to-[#8fbcff] transition-all duration-500 group-hover:w-24" />
+      <span aria-hidden="true" className="relative mt-5 h-1 w-12 rounded-full bg-gradient-to-r from-brand-primary-bright to-brand-primary-light transition-all duration-500 group-hover:w-24" />
 
-      <p className="relative mt-4 text-[15px] leading-relaxed text-slate-600 transition-colors duration-500 group-hover:text-blue-50">
+      <p className="relative mt-4 text-body-md leading-relaxed text-slate-600 transition-colors duration-500 group-hover:text-blue-50">
         {text}
       </p>
     </li>
@@ -68,7 +68,7 @@ export default function WhyChooseArcade() {
   return (
     <section
       aria-labelledby="why-arcade-heading"
-      className="relative isolate w-full overflow-hidden bg-gradient-to-b from-[#e4f0ff] via-[#f5f9ff] to-[#e8f1ff] font-['Plus_Jakarta_Sans',ui-sans-serif,system-ui,sans-serif]"
+      className="relative isolate w-full overflow-hidden bg-gradient-to-b from-brand-primary-surface-soft via-brand-primary-surface-muted to-brand-primary-surface-subtle font-heading"
     >
       {/* Background image */}
       <img
@@ -82,7 +82,7 @@ export default function WhyChooseArcade() {
         <header className="mx-auto max-w-3xl text-center">
           <div className="flex items-center justify-center gap-4">
             <span className="hidden h-0.5 w-32 bg-gradient-to-r from-transparent to-blue-300 sm:block" />
-            <p className="rounded-full border-2 border-blue-200 bg-white/80 px-6 py-2 text-sm font-bold text-[#0b3a9e] sm:text-xl">
+            <p className="rounded-full border-2 border-blue-200 bg-white/80 px-6 py-2 text-sm font-bold text-brand-primary-dark sm:text-xl">
               Your Future Starts Here
             </p>
             <span className="hidden h-0.5 w-32 bg-gradient-to-l from-transparent to-blue-300 sm:block" />
@@ -90,12 +90,12 @@ export default function WhyChooseArcade() {
 
           <h2
             id="why-arcade-heading"
-            className="mt-4 text-4xl font-extrabold tracking-tight text-[#07123f] sm:text-6xl 2xl:text-7xl"
+            className="mt-4 text-4xl font-extrabold tracking-tight text-brand-primary-deep sm:text-6xl 2xl:text-7xl"
           >
             Why Choose{" "}
-            <span className="relative inline-block text-[#0b3a9e]">
+            <span className="relative inline-block text-brand-primary-dark">
               Arcade?
-              <svg aria-hidden="true" viewBox="0 0 200 16" preserveAspectRatio="none" className="absolute -bottom-2 left-[8%] h-2 w-[90%] text-[#1668e3] sm:h-3">
+              <svg aria-hidden="true" viewBox="0 0 200 16" preserveAspectRatio="none" className="absolute -bottom-2 left-[8%] h-2 w-[90%] text-brand-primary-bright sm:h-3">
                 <path d="M2 13C60 3 130 1 198 5C130 6 65 9 2 13Z" fill="currentColor" stroke="currentColor" strokeWidth="2" strokeLinejoin="round" />
               </svg>
             </span>
@@ -107,14 +107,14 @@ export default function WhyChooseArcade() {
           </p>
 
           <div aria-hidden="true" className="mt-4 flex items-center justify-center gap-3">
-            <span className="h-0.5 w-20 bg-gradient-to-r from-transparent to-[#1668e3] sm:w-36" />
+            <span className="h-0.5 w-20 bg-gradient-to-r from-transparent to-brand-primary-bright sm:w-36" />
             <svg viewBox="0 0 64 44" className="h-10 w-14">
-              <path d="M32 2 62 15 32 28 2 15Z" fill="#0b3a9e" />
-              <path d="M16 23v11c8 9 24 9 32 0V23l-16 7Z" fill="#072b78" />
-              <path d="M32 15 52 20v17" fill="none" stroke="#4d94f5" strokeWidth="2.5" />
-              <path d="m49 36h6l1 7h-8Z" fill="#4d94f5" />
+              <path d="M32 2 62 15 32 28 2 15Z" fill="var(--theme-color-primary-dark)" />
+              <path d="M16 23v11c8 9 24 9 32 0V23l-16 7Z" fill="var(--theme-color-primary-deepest)" />
+              <path d="M32 15 52 20v17" fill="none" stroke="var(--theme-color-primary-medium)" strokeWidth="2.5" />
+              <path d="m49 36h6l1 7h-8Z" fill="var(--theme-color-primary-medium)" />
             </svg>
-            <span className="h-0.5 w-20 bg-gradient-to-l from-transparent to-[#1668e3] sm:w-36" />
+            <span className="h-0.5 w-20 bg-gradient-to-l from-transparent to-brand-primary-bright sm:w-36" />
           </div>
         </header>
 
@@ -127,8 +127,8 @@ export default function WhyChooseArcade() {
 
       {/* Bottom wave */}
       <svg aria-hidden="true" viewBox="0 0 1440 90" preserveAspectRatio="none" className="absolute bottom-0 left-0 -z-10 h-16 w-full sm:h-24">
-        <path d="M0 18C200 75 420 90 720 90H0Z M1440 8C1260 70 1000 90 720 90H1440Z" fill="#4d94f5" />
-        <path d="M0 32C220 82 450 82 720 80C1000 78 1240 75 1440 24V90H0Z" fill="#0b3a9e" />
+        <path d="M0 18C200 75 420 90 720 90H0Z M1440 8C1260 70 1000 90 720 90H1440Z" fill="var(--theme-color-primary-medium)" />
+        <path d="M0 32C220 82 450 82 720 80C1000 78 1240 75 1440 24V90H0Z" fill="var(--theme-color-primary-dark)" />
       </svg>
     </section>
   );

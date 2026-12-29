@@ -1,6 +1,7 @@
 import { useEffect, useState } from 'react'
 import { ArrowRight } from 'lucide-react'
 import heroVideo from '../Videos/saguna-more-side-video-fast-1.mp4'
+import AdmissionForm from './AdmissionForm'
 
 const PHRASES = [
   'Affiliated to Patliputra University',
@@ -58,12 +59,12 @@ export default function HeroSection() {
     <div className="absolute inset-0 bg-slate-950/10" />
     <div className="relative z-10 mx-auto grid w-full max-w-[1600px] items-center gap-10 px-5 py-12 sm:px-8 lg:grid-cols-[minmax(0,1fr)_420px] lg:gap-12 lg:px-10 xl:px-12 2xl:gap-20">
       <section className="max-w-[680px] pb-2 text-white">
-        <p className="mb-3 text-xs font-bold uppercase tracking-[.22em] text-[#fca311] sm:text-sm">Shape your future with us</p>
-        <h1 className="text-[clamp(2.4rem,5vw,3.65rem)] font-extrabold leading-[1.12] tracking-[-.04em]">Top College in Bihar<span className="mt-1 block min-h-[1.12em] text-[#fca311]" aria-live="polite"><span>{typedText}</span><span className="typing-caret" aria-hidden="true" /></span></h1>
-        <p className="mt-5 max-w-[610px] text-base font-medium leading-[1.65] text-white/90 sm:text-lg">Arcade Business College stands at the forefront of academic excellence, combining quality education with practical learning and professional development to nurture future leaders who contribute to a progressive, innovative, and responsible society.</p>
-        <a href="#apply" className="mt-6 inline-flex items-center gap-2 rounded-md bg-red-600 px-6 py-3 text-base font-extrabold text-white shadow-lg transition hover:-translate-y-0.5 hover:bg-[#fca311] hover:text-[#0d47a1] sm:text-lg">APPLY TODAY <ArrowRight size={20}/></a>
+        <p className="mb-3 text-xs font-bold uppercase tracking-[.22em] text-brand-accent sm:text-sm">Shape your future with us</p>
+        <h1 className="text-hero-title font-extrabold leading-[1.12] tracking-[-.04em]">Top College in Bihar<span className="mt-1 block min-h-[1.12em] whitespace-nowrap text-hero-phrase text-brand-accent" aria-live="polite"><span>{typedText}</span><span className="typing-caret" aria-hidden="true" /></span></h1>
+        <p className="mt-5 max-w-[610px] text-base font-light leading-[1.65] text-white/90 sm:text-lg">Arcade Business College stands at the forefront of academic excellence, combining quality education with practical learning and professional development to nurture future leaders who contribute to a progressive, innovative, and responsible society.</p>
+        <a href="#apply" className="mt-6 inline-flex items-center gap-2 rounded-md bg-red-600 px-6 py-3 text-base font-extrabold text-white shadow-lg transition hover:-translate-y-0.5 hover:bg-brand-accent hover:text-brand-primary sm:text-lg">APPLY TODAY <ArrowRight size={20}/></a>
       </section>
-      {/* <div className="flex justify-center lg:justify-end"><AdmissionForm/></div> */}
+      <div className="flex justify-center lg:justify-end"><AdmissionForm/></div>
     </div>
   </main>
 }

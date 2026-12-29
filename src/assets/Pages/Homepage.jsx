@@ -5,6 +5,7 @@ import CollegeHighlights from "../components/CollegeHighlights";
 import WhyChooseArcade from "../components/WhyChooseArcade";
 import CampusExperience from "../components/CampusExperience";
 import VideoGallery from "../components/VideoGallery";
+import Footer from "../components/Footer";
 
 export const Homepage = () => {
   return (
@@ -21,6 +22,7 @@ export const Homepage = () => {
         <CampusExperience />
         <WhyChooseArcade />
       </div>
+      <Footer />
     </>
   );
 }
