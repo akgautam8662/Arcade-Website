@@ -4,17 +4,22 @@ import HeroSection from "../components/HeroSection";
 import CollegeHighlights from "../components/CollegeHighlights";
 import WhyChooseArcade from "../components/WhyChooseArcade";
 import CampusExperience from "../components/CampusExperience";
+import VideoGallery from "../components/VideoGallery";
 
 export const Homepage = () => {
   return (
     <>
-      <TopBar />
-      <div className="relative">
+      <div className="fixed inset-x-0 top-0 z-50">
+        <TopBar />
         <Navbar />
+      </div>
+      <div className="hidden h-10 lg:block" aria-hidden="true" />
+      <div className="relative">
         <HeroSection />
         <CollegeHighlights />
-        <WhyChooseArcade />
+        <VideoGallery />
         <CampusExperience />
+        <WhyChooseArcade />
       </div>
     </>
   );

@@ -1,6 +1,5 @@
 import { useEffect, useState } from 'react'
 import { ArrowRight } from 'lucide-react'
-import AdmissionForm from './AdmissionForm'
 import heroVideo from '../Videos/saguna-more-side-video-fast-1.mp4'
 
 const PHRASES = [

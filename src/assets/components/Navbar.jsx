@@ -147,7 +147,7 @@ export default function Navbar() {
     setOpenMenus(new Set())
   }
 
-  return <header className="absolute inset-x-0 top-0 z-30">
+  return <header className="relative z-30">
     <div className="flex min-h-[68px] items-center justify-between gap-3 bg-slate-950/15 px-3 backdrop-blur-sm sm:px-5 lg:px-7">
       <Brand />
       <nav className="hidden h-full min-w-0 flex-1 items-center justify-center xl:flex" aria-label="Main navigation">

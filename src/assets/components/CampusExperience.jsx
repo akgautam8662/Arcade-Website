@@ -1,171 +1,346 @@
-import { useState } from 'react'
+
+import { useState } from "react";
 import {
-  ArrowUpRight,
-  Building2,
-  Dumbbell,
   Palette,
+  Trophy,
+  Building2,
+  Users,
+  Play,
+  ArrowUpRight,
   Sparkles,
-  UsersRound,
-} from 'lucide-react'
+} from "lucide-react";
 
-const EXPERIENCES = [
+const categories = [
   {
-    title: 'Art & culture',
-    description: 'Make space for creativity, expression, and the moments that bring campus together.',
-    shortDescription: 'Creativity, expression, and campus events.',
-    Icon: Palette,
-    tone: 'from-[#102b55] via-[#183d70] to-[#a53d52]',
-    accent: 'bg-[#fca311]',
+    id: "culture",
+    name: "Art & Culture",
+    icon: Palette,
+    title: "Art & Culture",
+    description:
+      "The Art & Culture club, a flagship initiative, brings together creative minds to showcase their artistic talents, celebrate traditions and express themselves.",
+    stat: "1400+",
+    statLabel: "Participants",
+    images: [
+      "https://images.unsplash.com/photo-1531058020387-3be344556be6?w=700",
+      "https://images.unsplash.com/photo-1501386761578-eac5c94b800a?w=700",
+    ],
+    videoImage:
+      "https://images.unsplash.com/photo-1492684223066-81342ee5ff30?w=900",
+    videoUrl: "https://www.youtube.com/watch?v=VIDEO_ID_1",
   },
   {
-    title: 'Sports & fitness',
-    description: 'Bring energy to your college life with opportunities to stay active and take on a challenge.',
-    shortDescription: 'Stay active, take on a challenge, and play.',
-    Icon: Dumbbell,
-    tone: 'from-[#0c665f] via-[#13877b] to-[#d6a64b]',
-    accent: 'bg-[#c6f36b]',
-  },
-  {
-    title: 'Campus facilities',
-    description: 'Get to know the spaces and resources that make up your day-to-day campus experience.',
-    shortDescription: 'Spaces and resources for everyday campus life.',
-    Icon: Building2,
-    tone: 'from-[#172d58] via-[#315998] to-[#78b8cf]',
-    accent: 'bg-[#fca311]',
-  },
-  {
-    title: 'Student community',
-    description: 'Meet people, share ideas, and find ways to take part in the student community.',
-    shortDescription: 'Meet people, share ideas, and get involved.',
-    Icon: UsersRound,
-    tone: 'from-[#842d53] via-[#bd4e63] to-[#f0a04a]',
-    accent: 'bg-[#ffe18a]',
-  },
-]
+    id: "sports",
+    name: "Sports & Fitness",
+    icon: Trophy,
+    title: "Sports & Fitness",
+    description:
+      "Experience the thrill of competition and camaraderie at our Annual Sports Meet with opportunities to participate in various indoor and outdoor sports.",
+    stat: "50+",
+    statLabel: "Events",
+    images: [
+      "https://images.unsplash.com/photo-1461896836934-ffe607ba8211?w=700",
+      "https://images.unsplash.com/photo-1521412644187-c49fa049e84d?w=700",
 
-function ExperienceCard({ experience, isActive, onSelect, index }) {
-  const { title, shortDescription, Icon, tone, accent } = experience
-
-  return (
-    <button
-      type="button"
-      aria-pressed={isActive}
-      onClick={onSelect}
-      className={`group relative flex min-h-52 w-full flex-col justify-between overflow-hidden rounded-3xl bg-gradient-to-br ${tone} p-6 text-left text-white shadow-[0_14px_38px_rgba(15,35,75,0.12)] transition duration-300 hover:-translate-y-1 hover:shadow-[0_20px_44px_rgba(15,35,75,0.2)] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#0d47a1] sm:min-h-60 sm:p-7 ${isActive ? 'ring-2 ring-[#fca311] ring-offset-2' : ''}`}
-    >
-      <span className="pointer-events-none absolute -right-10 -top-12 size-48 rounded-full border border-white/15 transition-transform duration-500 group-hover:scale-110" aria-hidden="true" />
-      <span className="pointer-events-none absolute -bottom-16 -right-8 size-52 rounded-full border border-white/10" aria-hidden="true" />
-      <span className="relative flex w-full items-center justify-between">
-        <span className={`grid size-12 place-items-center rounded-2xl ${accent} text-slate-950 shadow-lg`}>
-          <Icon size={23} strokeWidth={1.9} aria-hidden="true" />
-        </span>
-        <span className="text-sm font-extrabold tracking-[0.16em] text-white/55">
-          {String(index + 1).padStart(2, '0')}
-        </span>
-      </span>
-      <span className="relative mt-8 block">
-        <span className="block text-xl font-extrabold tracking-tight sm:text-2xl">{title}</span>
-        <span className="mt-2 block max-w-xs text-sm leading-6 text-white/80">{shortDescription}</span>
-      </span>
-      <span className="absolute bottom-6 right-6 grid size-10 translate-y-2 place-items-center rounded-full bg-white/15 opacity-0 backdrop-blur transition duration-200 group-hover:translate-y-0 group-hover:opacity-100 group-focus-visible:translate-y-0 group-focus-visible:opacity-100 sm:bottom-7 sm:right-7">
-        <ArrowUpRight size={19} aria-hidden="true" />
-      </span>
-    </button>
-  )
-}
+    ],
+    videoImage:
+      "https://images.unsplash.com/photo-1461896836934-ffe607ba8211?w=900",
+    videoUrl: "https://www.youtube.com/watch?v=VIDEO_ID_2",
+  },
+  {
+    id: "College Fest",
+    name: "College Fest (Goonj)",
+    icon: Building2,
+    title: "Home Away From Home",
+    description:
+      "State-of-the-art residential facilities providing a comfortable and secure environment for all students on campus.",
+    stat: "2000+",
+    statLabel: "Hostel Beds",
+    images: [
+      "https://images.unsplash.com/photo-1555854877-bab0e564b8d5?w=700",
+      "https://images.unsplash.com/photo-1564013799919-ab600027ffc6?w=700",
+    ],
+    videoImage:
+      "https://images.unsplash.com/photo-1564013799919-ab600027ffc6?w=900",
+    videoUrl: "https://www.youtube.com/watch?v=VIDEO_ID_3",
+  },
+  {
+    id: "Seminars",
+    name: "Seminars & Workshops",
+    icon: Users,
+    title: "Student Communities",
+    description:
+      "Join diverse student organizations and clubs to develop leadership skills and network with peers globally.",
+    stat: "40+",
+    statLabel: "Active Clubs",
+    images: [
+      "https://images.unsplash.com/photo-1529156069898-49953e39b3ac?w=700",
+      "https://images.unsplash.com/photo-1523580494863-6f3031224c94?w=700",
+    ],
+    videoImage:
+      "https://images.unsplash.com/photo-1527529482837-4698179dc6ce?w=900",
+    videoUrl: "https://www.youtube.com/watch?v=VIDEO_ID_4",
+  },
+];
 
 export default function CampusExperience() {
-  const [activeIndex, setActiveIndex] = useState(0)
-  const activeExperience = EXPERIENCES[activeIndex]
-  const ActiveIcon = activeExperience.Icon
+  const [activeCategory, setActiveCategory] = useState("culture");
+
+  const [showVideo, setShowVideo] = useState(false);
+
+  const activeData = categories.find(
+    (item) => item.id === activeCategory
+  ) ?? categories[0];
 
   return (
-    <section
-      id="campus-life"
-      aria-labelledby="campus-experience-title"
-      className="relative overflow-hidden bg-slate-50 px-5 py-16 sm:px-8 sm:py-20 lg:px-10 lg:py-24"
-    >
-      <div className="pointer-events-none absolute -left-36 top-20 size-80 rounded-full bg-[#0d47a1]/[0.05] blur-3xl" aria-hidden="true" />
-      <div className="relative mx-auto max-w-7xl">
-        <header className="mb-10 max-w-3xl sm:mb-14">
-          <p className="mb-3 text-xs font-extrabold uppercase tracking-[0.2em] text-[#0d47a1]">
-            Campus life
-          </p>
-          <h2
-            id="campus-experience-title"
-            className="text-3xl font-extrabold leading-tight tracking-tight text-slate-950 sm:text-4xl lg:text-5xl"
-          >
-            A campus experience{' '}
-            <span className="font-medium italic text-[#0d47a1]">like no other</span>
+    <section className="w-full overflow-hidden bg-white py-16 sm:py-20 lg:py-24">
+
+      <div className="mx-auto max-w-[1450px] px-4 sm:px-6 lg:px-8">
+
+        {/* Heading */}
+        <div className="mb-10 text-center lg:mb-14">
+
+          <h2 className="text-3xl font-extrabold tracking-tight text-slate-950 sm:text-4xl md:text-5xl lg:text-[54px]">
+            Students <span className="font-light italic">experience</span>
+            {/* <br className="hidden sm:block" />
+            like no other */}
           </h2>
-          <p className="mt-4 max-w-2xl text-base leading-7 text-slate-600 sm:text-lg">
-            Discover ways to explore your interests, meet your community, and make the most of college life.
-          </p>
-        </header>
 
-        <div className="grid gap-8 lg:grid-cols-[minmax(260px,0.78fr)_minmax(0,1.8fr)] lg:gap-12">
-          <div className="flex flex-col">
-            <div className="grid gap-2 sm:grid-cols-2 lg:grid-cols-1">
-              {EXPERIENCES.map(({ title, Icon }, index) => {
-                const isActive = index === activeIndex
+        </div>
 
-                return (
-                  <button
-                    key={title}
-                    type="button"
-                    aria-pressed={isActive}
-                    onClick={() => setActiveIndex(index)}
-                    className={`flex min-h-16 items-center gap-4 rounded-2xl px-4 py-3 text-left transition duration-200 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#0d47a1] ${
+        {/* Main Layout */}
+        <div className="grid grid-cols-1 gap-6 lg:grid-cols-[230px_minmax(0,1fr)] xl:grid-cols-[250px_minmax(0,1fr)]">
+
+          {/* Sidebar */}
+          <aside className="flex gap-2 overflow-x-auto pb-3 lg:flex-col lg:gap-3 lg:overflow-visible lg:pb-0">
+
+            {categories.map((category) => {
+              const CategoryIcon = category.icon;
+              const isActive = activeCategory === category.id;
+
+              return (
+                <button
+                  key={category.id}
+                  onClick={() => {
+                    setActiveCategory(category.id);
+                    setShowVideo(false);
+                  }}
+                  className={`flex shrink-0 items-center gap-3 rounded-xl px-3 py-3 text-left transition-all duration-300 sm:px-4 lg:w-full ${
+                    isActive
+                      ? "bg-slate-950 text-white shadow-lg"
+                      : "bg-slate-50 text-slate-600 hover:bg-slate-100 hover:text-slate-950"
+                  }`}
+                >
+
+                  <span
+                    className={`flex h-9 w-9 shrink-0 items-center justify-center rounded-lg ${
                       isActive
-                        ? 'bg-[#0d47a1] text-white shadow-lg shadow-[#0d47a1]/15'
-                        : 'text-slate-600 hover:bg-white hover:text-[#0d47a1] hover:shadow-sm'
+                        ? "bg-white/15 text-white"
+                        : "bg-white text-slate-500"
                     }`}
                   >
-                    <span className={`grid size-11 shrink-0 place-items-center rounded-xl ${
-                      isActive ? 'bg-white/10 text-[#fca311]' : 'bg-white text-[#0d47a1] shadow-sm'
-                    }`}>
-                      <Icon size={20} strokeWidth={1.9} aria-hidden="true" />
-                    </span>
-                    <span className="font-bold">{title}</span>
-                    {isActive && <ArrowUpRight className="ml-auto" size={18} aria-hidden="true" />}
+                    <CategoryIcon size={18} />
+                  </span>
+
+                  <span className="whitespace-nowrap text-xs font-semibold sm:text-sm">
+                    {category.name}
+                  </span>
+
+                </button>
+              );
+            })}
+
+          </aside>
+
+          {/* Content */}
+          <div className="min-w-0">
+
+            {/* Gallery Grid */}
+            <div className="grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-[1fr_1fr_1fr]">
+
+              {/* Left Column */}
+              <div className="flex flex-col gap-3">
+
+                {/* Information Card */}
+                <div className="relative flex min-h-[200px] flex-1 flex-col justify-between overflow-hidden rounded-2xl bg-gradient-to-br from-slate-950 via-purple-950 to-purple-800 p-5 text-white sm:min-h-[225px] sm:p-6">
+
+                  <div className="absolute -right-10 -top-10 h-40 w-40 rounded-full bg-purple-500/20 blur-3xl" />
+
+                  <div className="relative">
+
+                    <div className="mb-5 flex h-10 w-10 items-center justify-center rounded-xl border border-white/20 bg-white/10">
+                      <Sparkles size={19} className="text-amber-300" />
+                    </div>
+
+                    <h3 className="text-xl font-bold tracking-tight sm:text-2xl">
+                      {activeData.title}
+                    </h3>
+
+                    <div className="mt-3 h-0.5 w-10 rounded-full bg-amber-400" />
+
+                    <p className="mt-4 text-xs leading-relaxed text-white/75 sm:text-sm">
+                      {activeData.description}
+                    </p>
+
+                  </div>
+
+                  <button className="relative mt-5 flex w-fit items-center gap-2 rounded-full border border-white/30 px-4 py-2 text-xs font-semibold transition-all hover:bg-white hover:text-slate-950">
+                    Read more
+                    <ArrowUpRight size={14} />
                   </button>
-                )
-              })}
-            </div>
 
-            <div className="mt-5 flex-1 rounded-3xl border border-slate-200/80 bg-white p-6 shadow-[0_12px_36px_rgba(15,35,75,0.05)] sm:p-7">
-              <span className="mb-5 grid size-12 place-items-center rounded-2xl bg-[#fca311]/15 text-[#0d47a1]">
-                <ActiveIcon size={23} strokeWidth={1.8} aria-hidden="true" />
-              </span>
-              <p className="text-xs font-extrabold uppercase tracking-[0.16em] text-[#0d47a1]">
-                Find your thing
-              </p>
-              <h3 className="mt-2 text-2xl font-extrabold tracking-tight text-slate-950">
-                {activeExperience.title}
-              </h3>
-              <p className="mt-3 text-sm leading-6 text-slate-600">
-                {activeExperience.description}
-              </p>
-              <div className="mt-6 flex items-center gap-2 text-xs font-bold text-slate-500">
-                <Sparkles size={15} className="text-[#fca311]" aria-hidden="true" />
-                Make college life your own
+                </div>
+
+                {/* Statistics Card */}
+                <div className="relative flex min-h-[115px] flex-col justify-center overflow-hidden rounded-2xl bg-gradient-to-br from-rose-700 via-pink-700 to-orange-500 p-5 text-white sm:min-h-[120px]">
+
+                  <div className="absolute -right-5 -top-8 h-28 w-28 rounded-full bg-white/10 blur-xl" />
+
+                  <h3 className="relative text-3xl font-extrabold tracking-tight sm:text-4xl">
+                    {activeData.stat}
+                  </h3>
+
+                  <p className="relative mt-1 text-xs font-medium text-white/90 sm:text-sm">
+                    {activeData.statLabel}
+                  </p>
+
+                </div>
+
               </div>
+
+              {/* Middle Column */}
+              <div className="grid grid-cols-2 gap-3 sm:grid-cols-1 sm:grid-rows-2">
+
+                {activeData.images.slice(0, 2).map((image, index) => (
+                  <div
+                    key={image}
+                    className="group relative min-h-[150px] overflow-hidden rounded-2xl bg-slate-100 sm:min-h-[170px] lg:min-h-0"
+                  >
+
+                    <img
+                      src={image}
+                      alt={`${activeData.name} ${index + 1}`}
+                      loading="lazy"
+                      className="h-full w-full object-cover transition-transform duration-700 group-hover:scale-110"
+                    />
+
+                    <div className="absolute inset-0 bg-black/0 transition group-hover:bg-black/10" />
+
+                  </div>
+                ))}
+
+              </div>
+
+              {/* Right Column - Video */}
+              <div className="group relative min-h-[300px] overflow-hidden rounded-2xl bg-slate-900 sm:col-span-2 sm:min-h-[300px] lg:col-span-1 lg:row-span-1 lg:min-h-[360px]">
+
+                <img
+                  src={activeData.videoImage}
+                  alt={`${activeData.name} video`}
+                  loading="lazy"
+                  className="absolute inset-0 h-full w-full object-cover transition-transform duration-700 group-hover:scale-110"
+                />
+
+                <div className="absolute inset-0 bg-gradient-to-t from-black/70 via-black/10 to-transparent" />
+
+                <button
+                  onClick={() => setShowVideo(true)}
+                  aria-label={`Play ${activeData.name} video`}
+                  className="absolute inset-0 flex flex-col items-center justify-center text-white"
+                >
+
+                  <span className="flex h-16 w-16 items-center justify-center rounded-full border border-white/50 bg-white/20 backdrop-blur-md transition-all duration-300 group-hover:scale-110 group-hover:bg-white group-hover:text-slate-950">
+                    <Play size={26} fill="currentColor" />
+                  </span>
+
+                  <span className="mt-4 text-xs font-bold tracking-[2px]">
+                    WATCH VIDEO
+                  </span>
+
+                </button>
+
+                <div className="pointer-events-none absolute bottom-0 left-0 p-5 text-white">
+
+                  <p className="text-xs font-medium text-white/75">
+                    Discover more
+                  </p>
+
+                  <h3 className="mt-1 text-xl font-bold">
+                    {activeData.name}
+                  </h3>
+
+                </div>
+
+              </div>
+
+              {/* Extra Gallery Images - Full Width */}
+              <div className="grid grid-cols-2 gap-3 sm:col-span-2 lg:col-span-3 lg:grid-cols-2">
+
+                {activeData.images.slice(2, 4).map((image, index) => (
+                  <div
+                    key={image}
+                    className="group relative h-[150px] overflow-hidden rounded-2xl bg-slate-100 sm:h-[190px]"
+                  >
+
+                    <img
+                      src={image}
+                      alt={`${activeData.name} gallery ${index + 1}`}
+                      loading="lazy"
+                      className="h-full w-full object-cover transition-transform duration-700 group-hover:scale-110"
+                    />
+
+                  </div>
+                ))}
+
+              </div>
+
             </div>
+
           </div>
 
-          <div className="grid gap-4 sm:grid-cols-2 sm:gap-5">
-            {EXPERIENCES.map((experience, index) => (
-              <ExperienceCard
-                key={experience.title}
-                experience={experience}
-                index={index}
-                isActive={index === activeIndex}
-                onSelect={() => setActiveIndex(index)}
-              />
-            ))}
-          </div>
         </div>
+
       </div>
+
+      {/* Video Modal */}
+      {showVideo && (
+        <div
+          className="fixed inset-0 z-[100] flex items-center justify-center bg-black/90 p-4 backdrop-blur-sm"
+          onClick={() => setShowVideo(false)}
+        >
+
+          <div
+            className="relative w-full max-w-4xl overflow-hidden rounded-2xl bg-black"
+            onClick={(e) => e.stopPropagation()}
+          >
+
+            <button
+              onClick={() => setShowVideo(false)}
+              className="absolute right-3 top-3 z-10 flex h-10 w-10 items-center justify-center rounded-full bg-black/70 text-2xl text-white hover:bg-white hover:text-black"
+              aria-label="Close video"
+            >
+              ×
+            </button>
+
+            <div className="aspect-video w-full">
+
+              <iframe
+                src={activeData.videoUrl.replace(
+                  "watch?v=",
+                  "embed/"
+                )}
+                title={`${activeData.name} video`}
+                className="h-full w-full"
+                allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+                allowFullScreen
+              />
+
+            </div>
+
+          </div>
+
+        </div>
+      )}
+
     </section>
-  )
+  );
 }
