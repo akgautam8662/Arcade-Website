@@ -6,6 +6,8 @@ import WhyChooseArcade from "../components/WhyChooseArcade";
 import CampusExperience from "../components/CampusExperience";
 import VideoGallery from "../components/VideoGallery";
 import Footer from "../components/Footer";
+import ImagePopup from "../components/ImagePopup";
+import PopupImage from "../images/ImagePopup.jpg";
 
 export const Homepage = () => {
   return (
@@ -23,6 +25,11 @@ export const Homepage = () => {
         <WhyChooseArcade />
       </div>
       <Footer />
+      <ImagePopup
+        imageUrl={PopupImage}
+        expirationDate="2027-01-03"
+        altText="Arcade Business College announcement"
+      />
     </>
   );
 }
