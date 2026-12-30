@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react'
 import { Link } from 'react-router-dom'
-import { ChevronDown, ChevronRight, Menu, X, Phone } from 'lucide-react'
+import { ChevronDown, ChevronRight, Menu, X } from 'lucide-react'
 import { navigation } from '../data/navigation'
 import whiteLogo from '../images/ARCADE-BUSINESS-COLLEGE-logowhite.png'
 import darkLogo from '../images/ARCADE-BUSINESS-COLLEGE-logo.png'
