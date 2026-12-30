@@ -3,7 +3,8 @@ export const navigation = [
     label: 'ABOUT US',
     items: [
       { label: 'About the College' },
-      { label: 'Directors Message' },
+      { label: 'Director\'s Message' },
+      { label: 'Principal\'s Message' },
       // {
       //   label: 'Affiliation Disclosure',
       //   items: [
