@@ -80,5 +80,22 @@ export const navigation = [
   { label: 'CONTACT', items: [] },
 ]
 
+export function getNavigationHref(labels) {
+  const path = Array.isArray(labels) ? labels : [labels]
+  if (path.at(-1) === 'About the College') return '/about'
+
+  const slug = (label) => label.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '')
+  return `/${path.map(slug).join('/')}`
+}
+
+export function getNavigationPages(items = navigation, parentLabels = []) {
+  return items.flatMap((item) => {
+    const labels = [...parentLabels, item.label]
+    return item.items?.length
+      ? getNavigationPages(item.items, labels)
+      : [{ label: item.label, href: getNavigationHref(labels) }]
+  })
+}
+
 export const disciplines = ['Bachelor of Computer Applications (B.C.A)', 'Bachelor of Business Administration (B.B.A)']
 export const programs = ['Undergraduate', 'Postgraduate', 'Diploma', 'Doctoral']

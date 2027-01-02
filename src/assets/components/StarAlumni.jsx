@@ -1,13 +1,13 @@
 
 import { Award } from "lucide-react";
-import StdPic from "../images/Congratulations.webp";
+import {images} from "../data/images.js";
 
 const alumni = [
-  { id: 1, image: StdPic },
-  { id: 2, image: StdPic },
-  { id: 3, image: StdPic },
-  { id: 4, image: StdPic },
-  { id: 5, image: StdPic },
+  { id: 1, image: images.alumni.student1 },
+  { id: 2, image: images.alumni.student1 },
+  { id: 3, image: images.alumni.student1 },
+  { id: 4, image: images.alumni.student1 },
+  { id: 5, image: images.alumni.student1 },
 ];
 
 function AlumniCard({ person }) {

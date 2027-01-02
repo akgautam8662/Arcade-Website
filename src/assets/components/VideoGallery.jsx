@@ -1,79 +1,123 @@
 
 import { useEffect, useRef, useState } from "react";
+import { Volume2, VolumeX } from "lucide-react";
 
 const videos = [
   {
     id: 1,
     title: "Campus Life",
     description: "Explore our beautiful campus",
-    image: "/images/campus.jpg",
-    videoUrl: "https://www.youtube.com/watch?v=VIDEO_ID_1",
+    videoUrl: "https://abcollege.in/wp-content/uploads/2027/01/The-Leaders-of-Tomorrow-Begin-by-Finding-Their-Voice-Today-🇮🇳🎙️Ideas-perspectives-and-meaningf.mp4",
   },
   {
     id: 2,
     title: "Annual Events",
     description: "Memorable moments from our events",
-    image: "/images/events.jpg",
-    videoUrl: "https://www.youtube.com/watch?v=VIDEO_ID_2",
+    videoUrl: "https://abcollege.in/wp-content/uploads/2027/01/A-Better-Future-Begins-with-the-Right-Choice-Your-college-journey-is-more-than-earning-a-degree.mp4",
   },
   {
     id: 3,
     title: "Student Activities",
     description: "Learning beyond classrooms",
-    image: "/images/students.jpg",
-    videoUrl: "https://www.youtube.com/watch?v=VIDEO_ID_3",
+    videoUrl: "https://abcollege.in/wp-content/uploads/2027/01/A-step-closer-to-dreams-and-professional-successArcade-Business-College-Patna-organised-a-Meg.mp4",
   },
   {
     id: 4,
     title: "College Events",
     description: "Celebrating talent and achievements",
-    image: "/images/college-event.jpg",
-    videoUrl: "https://www.youtube.com/watch?v=VIDEO_ID_4",
+    videoUrl: "https://abcollege.in/wp-content/uploads/2027/01/A-world-of-knowledge-ideas-and-endless-possibilities-awaits-The-library-at-Arcade-Business-Col.mp4",
   },
   {
     id: 5,
     title: "Innovation & AI",
     description: "Our students exploring technology",
-    image: "/images/innovation.jpg",
-    videoUrl: "https://www.youtube.com/watch?v=VIDEO_ID_5",
+    videoUrl: "https://abcollege.in/wp-content/uploads/2027/01/Confidence-Takes-Centre-Stage-💫From-stylish-ramp-walks-to-शानदार-performances-our-students-sho.mp4",
   },
   {
     id: 6,
     title: "Cultural Fest",
     description: "A glimpse of cultural celebrations",
-    image: "/images/fest.jpg",
-    videoUrl: "https://www.youtube.com/watch?v=VIDEO_ID_6",
+    videoUrl: "https://abcollege.in/wp-content/uploads/2027/01/Diwali-Festa-2026-Rangoli-Activity-Arcade-Business-College-Patna-✨🪔A-celebration-of-lights.mp4",
   },
     {
-    id: 6,
+    id: 7,
     title: "Cultural Fest",
     description: "A glimpse of cultural celebrations",
-    image: "/images/fest.jpg",
-    videoUrl: "https://www.youtube.com/watch?v=VIDEO_ID_6",
+    videoUrl: "https://abcollege.in/wp-content/uploads/2027/01/Glimpses-of-an-evening-filled-with-music-dance-and-endless-fun-at-Arcade-Business-College-💃🕺F.mp4",
   },  {
-    id: 6,
+    id: 8,
     title: "Cultural Fest",
     description: "A glimpse of cultural celebrations",
-    image: "/images/fest.jpg",
-    videoUrl: "https://www.youtube.com/watch?v=VIDEO_ID_6",
+    videoUrl: "https://abcollege.in/wp-content/uploads/2027/01/Music-dance-fun-and-unlimited-excitement-–-its-almost-time-for-GOONJ-2026-💃🎶From-thrilling-l.mp4",
   },  {
-    id: 6,
+    id: 9,
     title: "Cultural Fest",
     description: "A glimpse of cultural celebrations",
-    image: "/images/fest.jpg",
-    videoUrl: "https://www.youtube.com/watch?v=VIDEO_ID_6",
+    videoUrl: "https://abcollege.in/wp-content/uploads/2027/01/शब्द-संवेदनाएँ-और-कविता-की-खूबसूरत-शामहिंदी-पखवाड़ा-के-अवसर-पर-आरकेड-बिजनेस-कॉलेज-पटना-मे.mp4",
   },  {
-    id: 6,
+    id: 10,
     title: "Cultural Fest",
     description: "A glimpse of cultural celebrations",
-    image: "/images/fest.jpg",
-    videoUrl: "https://www.youtube.com/watch?v=VIDEO_ID_6",
+    videoUrl: "https://abcollege.in/wp-content/uploads/2027/01/सही-मार्गदर्शन-और-निरंतर-सहयोग-से-सपनों-को-मिलती-है-सफलता-की-नई-उड़ान-🎓Success-is-not-defined-b.mp4",
   },
 ];
+
+function getInstagramEmbedUrl(videoUrl) {
+  const url = new URL(videoUrl);
+  const reelId = url.pathname.split("/").filter(Boolean).at(-1);
+  return `https://www.instagram.com/reel/${reelId}/embed/`;
+}
+
+function VideoCard({ video, isDuplicate = false }) {
+  const [isMuted, setIsMuted] = useState(true);
+  const isDirectVideo = /\.(mp4|webm|ogg)(?:$|[?#])/i.test(video.videoUrl);
+  const cardClassName =
+    "relative h-[300px] w-[190px] shrink-0 overflow-hidden rounded-lg bg-slate-950 shadow-sm sm:h-[350px] sm:w-[220px] md:h-[390px] md:w-[240px]";
+
+  return (
+    <article className={cardClassName} aria-hidden={isDuplicate || undefined}>
+      {isDirectVideo ? (
+        <>
+          <video
+            src={video.videoUrl}
+            autoPlay
+            muted={isMuted}
+            loop
+            playsInline
+            preload="metadata"
+            aria-label={video.title}
+            className="h-full w-full object-cover"
+          />
+          <button
+            type="button"
+            onClick={() => setIsMuted((muted) => !muted)}
+            aria-label={isMuted ? "Unmute video" : "Mute video"}
+            title={isMuted ? "Unmute video" : "Mute video"}
+            className="absolute bottom-3 right-3 grid size-10 place-items-center rounded-full bg-black/70 text-white shadow-lg transition hover:bg-black focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
+            tabIndex={isDuplicate ? -1 : undefined}
+          >
+            {isMuted ? <VolumeX size={19} /> : <Volume2 size={19} />}
+          </button>
+        </>
+      ) : (
+        <iframe
+          title={`${video.title} Instagram reel`}
+          src={getInstagramEmbedUrl(video.videoUrl)}
+          loading="lazy"
+          allow="autoplay; encrypted-media; picture-in-picture"
+          allowFullScreen
+          tabIndex={isDuplicate ? -1 : undefined}
+          className="h-full w-full border-0"
+        />
+      )}
+    </article>
+  );
+}
 
 export default function VideoGallery() {
   const galleryRef = useRef(null);
   const [isHovered, setIsHovered] = useState(false);
+  const loopedVideos = [...videos, ...videos];
 
   useEffect(() => {
     if (isHovered) return undefined;
@@ -82,11 +126,16 @@ export default function VideoGallery() {
       const gallery = galleryRef.current;
       if (!gallery) return;
 
-      if (gallery.scrollLeft + gallery.clientWidth >= gallery.scrollWidth - 1) {
-        gallery.scrollLeft = 0;
-      } else {
-        gallery.scrollLeft += 1;
+      const firstCard = gallery.children[0];
+      const firstRepeatedCard = gallery.children[videos.length];
+      if (!firstCard || !firstRepeatedCard) return;
+
+      const loopPoint = firstRepeatedCard.offsetLeft - firstCard.offsetLeft;
+      if (loopPoint > 0 && gallery.scrollLeft >= loopPoint) {
+        gallery.scrollLeft -= loopPoint;
       }
+
+      gallery.scrollLeft += 1;
     }, 25);
 
     return () => window.clearInterval(intervalId);
@@ -159,63 +208,12 @@ export default function VideoGallery() {
             px-14 pb-2 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden
             md:gap-6"
         >
-          {videos.map((video) => (
-            <a
-              key={video.id}
-              href={video.videoUrl}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="group/card relative block h-[300px]
-              w-[190px] shrink-0 overflow-hidden rounded-card
-              bg-slate-900 shadow-sm sm:h-[350px] sm:w-[220px]
-              md:h-[390px] md:w-[240px]"
-            >
-              {/* Thumbnail */}
-              <img
-                src={video.image}
-                alt={video.title}
-                loading="lazy"
-                className="absolute inset-0 h-full w-full
-                object-cover transition-transform duration-700
-                group-hover/card:scale-110"
-              />
-
-              {/* Gradient Overlay */}
-              <div className="absolute inset-0 bg-gradient-to-t
-                from-slate-950 via-black/10 to-transparent"
-              />
-
-              {/* Play Button */}
-              <div className="absolute inset-0 flex items-center
-                justify-center">
-                <div className="flex h-12 w-12 scale-75 items-center
-                  justify-center rounded-full bg-white/90
-                  text-blue-600 opacity-0 shadow-xl
-                  transition-all duration-300
-                  group-hover/card:scale-100
-                  group-hover/card:opacity-100"
-                >
-                  <svg
-                    viewBox="0 0 24 24"
-                    className="h-6 w-6 fill-current"
-                  >
-                    <path d="M8 5v14l11-7z" />
-                  </svg>
-                </div>
-              </div>
-
-              {/* Video Details */}
-              <div className="absolute bottom-0 left-0 w-full p-4">
-                <h3 className="text-base font-bold text-white sm:text-lg">
-                  {video.title}
-                </h3>
-
-                <p className="mt-1 line-clamp-2 text-xs
-                  leading-relaxed text-white/75 sm:text-sm">
-                  {video.description}
-                </p>
-              </div>
-            </a>
+          {loopedVideos.map((video, index) => (
+            <VideoCard
+              key={`${video.id}-${index}`}
+              video={video}
+              isDuplicate={index >= videos.length}
+            />
           ))}
         </div>
       </div>
